@@ -1,0 +1,23 @@
+# WEXA AI Submission Checklist
+
+- [ ] Create CognoDB c0 instance
+- [ ] Copy `.env.example` to `.env.local`
+- [ ] Add `COGNODB_URI`, `COGNODB_USERNAME`, `COGNODB_PASSWORD`
+- [ ] Run `npm install`
+- [ ] Run `npm run seed`
+- [ ] Run `npm run dev`
+- [ ] Test product dependency explorer
+- [ ] Test all disruption scenarios
+- [ ] Temporarily stop/change DB connection and verify graceful error state
+- [ ] Capture screenshots into `docs/screenshots/`
+- [ ] Add screenshots to README
+- [ ] Create GitHub repository and push code
+- [ ] Deploy to Vercel
+- [ ] Add CognoDB environment variables to Vercel
+- [ ] Verify hosted app from an incognito browser
+- [ ] Add GitHub URL to README
+- [ ] Add hosted demo URL to README
+- [ ] Record 60–90 second walkthrough
+- [ ] Add recording URL to README
+- [ ] Keep CognoDB instance running until WEXA AI responds
+- [ ] Email submission with subject: `CognoDB Assignment 2 – <Your Name>`

@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 33% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 244 75% 57%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 220 24% 95%;
+    --secondary-foreground: 222 47% 16%;
+    --muted: 220 24% 95%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 220 24% 95%;
+    --accent-foreground: 222 47% 16%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 18% 89%;
+    --input: 220 18% 86%;
+    --ring: 244 75% 57%;
+    --radius: 0.85rem;
+  }
+
+  .dark {
+    --background: 222 47% 7%;
+    --foreground: 210 40% 96%;
+    --card: 222 38% 10%;
+    --card-foreground: 210 40% 96%;
+    --popover: 222 38% 10%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 243 75% 66%;
+    --primary-foreground: 222 47% 8%;
+    --secondary: 217 28% 16%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 217 28% 16%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 28% 18%;
+    --accent-foreground: 210 40% 96%;
+    --destructive: 0 63% 43%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 25% 19%;
+    --input: 217 25% 22%;
+    --ring: 243 75% 66%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: Poppins, ui-sans-serif, system-ui, sans-serif;
+    background-image:
+      radial-gradient(circle at 8% 0%, hsl(var(--primary) / 0.055), transparent 26%),
+      radial-gradient(circle at 95% 8%, rgb(14 165 233 / 0.045), transparent 24%);
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+}
+
+/* React Flow polish */
+.graph-canvas .react-flow__renderer,
+.graph-canvas .react-flow__pane {
+  cursor: grab;
+}
+
+.graph-canvas .react-flow__pane.dragging {
+  cursor: grabbing;
+}
+
+.graph-canvas .react-flow__node {
+  cursor: grab;
+}
+
+.graph-canvas .react-flow__node.dragging {
+  cursor: grabbing;
+  z-index: 20 !important;
+}
+
+.graph-canvas .react-flow__edge-path {
+  transition: stroke 160ms ease, stroke-width 160ms ease;
+}
+
+.graph-canvas .react-flow__edge:hover .react-flow__edge-path,
+.graph-canvas .react-flow__edge.selected .react-flow__edge-path {
+  stroke: hsl(var(--primary));
+  stroke-width: 2.4;
+}
+
+.graph-canvas .react-flow__controls {
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  border-radius: 12px;
+  background: hsl(var(--card));
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.08);
+}
+
+.graph-canvas .react-flow__controls-button {
+  border: 0;
+  border-bottom: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  fill: hsl(var(--foreground));
+}
+
+.graph-canvas .react-flow__controls-button:last-child {
+  border-bottom: 0;
+}
+
+.graph-canvas .react-flow__controls-button:hover {
+  background: hsl(var(--muted));
+}
+
+.graph-canvas .react-flow__controls-button svg {
+  fill: currentColor;
+}
+
+.graph-canvas .react-flow__minimap {
+  overflow: hidden;
+}
+
+.graph-canvas .react-flow__edge-textbg {
+  fill: hsl(var(--card));
+}
+
+.dark .graph-canvas .react-flow__edge-text {
+  fill: #94a3b8;
+}
